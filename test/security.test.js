@@ -17,7 +17,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { client } from "../api.js";
+import { client, publisherURL } from "../api.js";
 import { readConfig } from "../config.js";
 import { source } from "../sources.js";
 import { store } from "../store.js";
@@ -116,10 +116,14 @@ test("API rejects invalid routes and redirects and reports only trusted diagnost
     if (response.status === 302) throw new TypeError("Redirected response");
     return response;
   });
-  const api = client("Mitchi", "https://publisher.mitchi.app/v1", "fixture");
+  const api = client("Mitchi", publisherURL, "fixture");
   await assert.rejects(api("/not a route"), /Invalid API route/);
   assert.equal(request.mock.callCount(), 0);
   await assert.rejects(api("/posts"), /^Error: Mitchi request failed$/);
+  assert.equal(
+    request.mock.calls[0].arguments[0].href,
+    "https://api.mitchi.app/v1/posts",
+  );
   assert.equal(request.mock.calls[0].arguments[1].redirect, "error");
   await assert.rejects(api("/posts"), /^Error: Mitchi 409$/);
   await assert.rejects(api("/posts"), /^Error: Mitchi 409 REVISION_CONFLICT$/);

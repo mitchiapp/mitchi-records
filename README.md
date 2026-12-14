@@ -6,7 +6,7 @@ Self-host a connection from a Notion data source, Airtable view or Asana project
 
 1. Use Node.js 24.12 or later on macOS or Linux. Clone this repository and run `npm ci`.
 2. Create your configuration with `install -m 600 example.json config.json`. Keep the sources you need, replace all placeholder IDs and set `workspace` to your Mitchi project key.
-3. Open **Account → API & MCP** in the intended workspace and create a dedicated REST key with workspace read and draft management. Supply it to the service as `MITCHI_REST_KEY`. Use the channel IDs from that workspace in your source mappings. [Mitchi API & MCP](https://web.mitchi.app/account/connections) · [Publisher API](https://publisher.mitchi.app/v1/docs)
+3. Open **Account → API & MCP** in the intended workspace and create a dedicated REST key with workspace read and draft management. Supply it to the service as `MITCHI_REST_KEY`. Use the channel IDs from that workspace in your source mappings. [Mitchi API & MCP](https://web.mitchi.app/account/connections) · [Publisher API](https://api.mitchi.app/v1/docs)
 4. Supply the appropriate provider credential through your service manager's secret settings. Run the local configuration check, then start the service.
 
 ```sh
@@ -14,7 +14,7 @@ node cli.js config.json --check
 node cli.js config.json
 ```
 
-The runner polls automatically. Use `--once` to process one page per source and per alert project with the configured write permissions. `--check` validates configuration without credentials or network calls. To build an installable local archive, run `npm pack` after `npm ci`. Run `npm install -g ./mitchi-records-1.1.0.tgz`, then start the service with `mitchi-records /path/to/config.json`.
+The runner polls automatically. Use `--once` to process one page per source and per alert project with the configured write permissions. `--check` validates configuration without credentials or network calls. To build an installable local archive, run `npm pack` after `npm ci`. Run `npm install -g ./mitchi-records-1.1.2.tgz`, then start the service with `mitchi-records /path/to/config.json`.
 
 After setting the workspace key in `config.json` and supplying the REST key, list connected channel IDs from the checkout.
 
@@ -22,7 +22,7 @@ After setting the workspace key in `config.json` and supplying the REST key, lis
 node --input-type=module <<'JS'
 import { readConfig } from "./config.js";
 const { workspace } = readConfig("config.json");
-const url = new URL("https://publisher.mitchi.app/v1/channels");
+const url = new URL("https://api.mitchi.app/v1/channels");
 url.searchParams.set("projectKey", workspace);
 url.searchParams.set("limit", "100");
 let cursor;

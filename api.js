@@ -6,7 +6,7 @@ export { requireValue } from "./errors.js";
 
 export const digest = (...parts) =>
   createHash("sha256").update(JSON.stringify(parts)).digest("hex");
-export const publisherURL = "https://publisher.mitchi.app/v1";
+export const publisherURL = "https://api.mitchi.app/v1";
 export const postLink = (id) =>
   "https://web.mitchi.app/posts/" + encodeURIComponent(id);
 export const providers = new Set([
