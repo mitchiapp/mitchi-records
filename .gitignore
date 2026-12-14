@@ -1,0 +1,11 @@
+node_modules/
+private/
+config.json
+.env
+.env.*
+*.local.json
+*.sqlite*
+*.db
+*.db-*
+*.db.lock*
+*.tgz

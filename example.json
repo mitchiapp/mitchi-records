@@ -1,0 +1,54 @@
+{
+  "workspace": "YOUR_MITCHI_PROJECT_KEY",
+  "stateFile": "./private/records.sqlite",
+  "pollSeconds": 60,
+  "allowScheduling": false,
+  "sources": [
+    {
+      "type": "notion",
+      "dataSource": "YOUR_DATA_SOURCE_ID",
+      "approved": "Approved",
+      "scheduleStatus": "Approved to schedule",
+      "statusType": "select",
+      "timeZone": "UTC",
+      "fields": {
+        "title": "Name",
+        "caption": "Caption",
+        "channels": "Mitchi channels",
+        "status": "Approval",
+        "date": "Publish at",
+        "link": "Mitchi link",
+        "outputStatus": "Mitchi status"
+      }
+    },
+    {
+      "type": "airtable",
+      "base": "appYOURBASE",
+      "table": "tblYOURTABLE",
+      "view": "viwYOURVIEW",
+      "approved": "Approved",
+      "scheduleStatus": "Approved to schedule",
+      "timeZone": "UTC",
+      "fields": {
+        "title": "Name",
+        "caption": "Caption",
+        "channels": "Mitchi channels",
+        "status": "Approval",
+        "date": "Publish at",
+        "timeZone": "Time zone",
+        "media": "Mitchi image ID",
+        "link": "Mitchi link",
+        "outputStatus": "Mitchi status"
+      }
+    },
+    {
+      "type": "asana",
+      "project": "YOUR_SOURCE_PROJECT_GID",
+      "approved": "YOUR_APPROVED_SECTION_GID",
+      "channels": ["YOUR_CONNECTED_CHANNEL_ID"],
+      "fields": {
+        "status": "@section"
+      }
+    }
+  ]
+}

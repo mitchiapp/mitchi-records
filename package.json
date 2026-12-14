@@ -1,0 +1,40 @@
+{
+  "name": "mitchi-records",
+  "version": "1.1.0",
+  "description": "Self-hosted Notion, Airtable and Asana connections for Mitchi",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.12"
+  },
+  "bin": {
+    "mitchi-records": "cli.js"
+  },
+  "files": [
+    "api.js",
+    "cli.js",
+    "config.js",
+    "errors.js",
+    "runner.js",
+    "sources.js",
+    "store.js",
+    "example.json",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check api.js && node --check cli.js && node --check config.js && node --check errors.js && node --check runner.js && node --check sources.js && node --check store.js"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1"
+  },
+  "bundleDependencies": [
+    "@js-temporal/polyfill"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mitchiapp/mitchi-records.git"
+  },
+  "homepage": "https://github.com/mitchiapp/mitchi-records"
+}
